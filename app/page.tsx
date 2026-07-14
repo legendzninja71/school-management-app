@@ -1,65 +1,15 @@
-import Image from "next/image";
+/* eslint-disable @next/next/no-img-element */
+import Link from "next/link";
+import { algorithmCreators, creators } from "@/data/creators";
+import { BackToTop, Footer, Navigation } from "@/components/site-chrome";
+import { RankingTable } from "@/components/ranking-table";
 
 export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+  return <><Navigation/><main id="top">
+    <section className="hero shell"><div className="hero-copy"><p className="eyebrow">An archive of the upload era · 2005—now</p><h1>The people who made <em>YouTube</em> feel infinite.</h1><p className="lede">A living field guide to the channels, formats and improbable ideas that turned a video site into the world’s most fascinating stage.</p><div className="hero-actions"><a className="button button-primary" href="#ranking">Explore the index <span>↓</span></a><a className="text-link" href="#portraits">Meet the top five <span>↘</span></a></div></div><div className="hero-art"><div className="sun"/><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="hero-number">25<small>CHANNELS<br/>MAPPED</small></div><div className="play-orb">▶</div><p>Scroll to enter<br/>the archive</p></div><div className="ticker"><span>MRBEAST</span><i/> <span>T-SERIES</span><i/> <span>COCOMELON</span><i/> <span>SET INDIA</span><i/> <span>VLAD & NIKI</span></div></section>
+    <section id="ranking" className="ranking-section"><div className="shell"><div className="section-heading"><div><p className="eyebrow">01 / The index</p><h2>Top 25 channels.<br/>One evolving stage.</h2></div><p>Subscriber totals are rounded public snapshots checked in July 2026. They are a useful way to see scale — not a measure of cultural worth.</p></div><RankingTable/></div></section>
+    <section id="portraits" className="portraits shell"><div className="section-heading"><div><p className="eyebrow">02 / Five portraits</p><h2>At the very top,<br/>five different stories.</h2></div><p>Enter each creator’s archive for the moments, mechanics and milestones behind their scale.</p></div><div className="portrait-grid">{creators.map((creator) => <Link href={`/creators/${creator.slug}`} className="creator-card" key={creator.slug} style={{ "--accent": creator.accent } as React.CSSProperties}><span className="card-rank">{String(creator.rank).padStart(2, "0")}</span><div className="card-person"><div className="card-rings"/><img src={creator.icon} alt={`${creator.name} channel icon`}/></div><div><p>{creator.category}</p><h3>{creator.name}</h3><span>{creator.subscribers} subscribers <i>↗</i></span></div></Link>)}</div></section>
+    <section id="influence" className="influence"><div className="shell"><div className="influence-intro"><p className="eyebrow">03 / The ripple effect</p><h2>Creators who changed the way videos travel.</h2><p>Not every shift in the recommendation ecosystem can be credited to one person. But these creators made formats, communities and expectations that the rest of the platform had to reckon with.</p></div><div className="influence-grid">{algorithmCreators.map(([name, category, description, icon], i) => <article key={name}><span>{String(i + 1).padStart(2, "0")}</span><div className="influence-avatar"><img src={icon} alt={`${name} channel icon`}/></div><p>{category}</p><h3>{name}</h3><p>{description}</p></article>)}</div></div></section>
+    <section className="closing shell"><p className="eyebrow">The next upload</p><h2>The history of YouTube<br/>is still being edited.</h2><p>This archive is a snapshot of a moving platform — a place where the next format, voice or billion-view idea is always one upload away.</p><a className="button button-primary" href="#top">Return to the beginning <span>↑</span></a></section>
+  </main><Footer/><BackToTop/></>;
 }
